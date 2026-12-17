@@ -18,10 +18,14 @@ const artwork = [
   { title: 'The structure', medium: 'Watercolor', filter: 'Color', status: 'Finished', detail: 'Watercolor, 2025', image: 'images/watercolor-01.jpg', alt: 'Watercolor painting skeloton', size: 'compact' },
   { title: 'Face shape studies', medium: 'Alcohol marker', filter: 'Color', status: 'Finished', detail: 'Alcohol marker, 2026', image: 'images/alcohol-marker-01-new.jpg', alt: 'Acrylic marker artwork placeholder' },
   { title: 'Missing Piece of the Heart', medium: 'Colored pencil', filter: 'Color', status: 'Finished', detail: 'Colored pencil, 2025', image: 'images/colored-pencil-04-new.jpg', alt: 'Colored pencil work in progress placeholder' },
-  { title: 'Character models', medium: '3D model', filter: 'Game', status: 'Game world', detail: 'Unreal Engine study, 2025', image: 'images/3d-model-01.jpg', alt: '3D character models' }
+  { title: 'Character models', medium: '3D model', filter: 'Game', status: 'Game world', detail: 'Unreal Engine study, 2025', image: 'images/3d-model-01.jpg', alt: '3D character models' },
+  { title: 'Mirrored', medium: 'Colored pencil', filter: 'Color', status: 'Finished', detail: '2026', description: '', image: 'images/mirrored-horse-and-girl.png', alt: 'A girl stands beside a horse against a pale green background crossed by red heartbeat lines' },
+  { title: 'Unspoken Blueprint', medium: 'Mixed media', filter: 'Color', status: 'Finished', detail: '2026', description: '', image: 'images/unspoken-blueprint.png', alt: 'A grayscale portrait surrounded by a spiral of colorful plants, shells, and checkerboard squares' },
+  { title: 'In plain sight', medium: 'Ceramic sculpture', filter: 'Sculpture', status: 'Finished', detail: '2026', description: '', image: 'images/lizard-vase.jpg', alt: 'A blue glazed vessel with a sculpted lizard curled around its side and gold-colored leaves rising from its opening' },
+  { title: 'Still Life Collage', medium: 'India ink', filter: 'Drawing', status: 'Finished', detail: 'Monochrome collage', description: '', image: 'images/still-life-collage.jpg', alt: 'Black-and-white drawings of a record player, headphones, a penguin, a dog, a basketball, books, and art supplies' }
 ];
 
-const archiveOrder = ['Turtle planter', 'The Lion', 'The Lion 02', 'Paper Sculpture', 'Texture Vase', 'Character models', 'Parrots', 'Parrots(progress)', 'Face shape studies', 'Sharks', 'Wise One', 'Natures Embrace', 'The structure', 'Missing Piece of the Heart', 'Turtle Planter Planning', 'A broken image', 'MoonMallow 02', 'MoonMallow', 'Guardian', 'Guardian 02', 'Elora'];
+const archiveOrder = ['Turtle planter', 'The Lion', 'The Lion 02', 'Paper Sculpture', 'Texture Vase', 'Character models', 'Parrots', 'Parrots(progress)', 'Face shape studies', 'Sharks', 'Wise One', 'Natures Embrace', 'The structure', 'Missing Piece of the Heart', 'Turtle Planter Planning', 'A broken image', 'MoonMallow 02', 'MoonMallow', 'Guardian', 'Guardian 02', 'Elora', 'Mirrored', 'Unspoken Blueprint', 'In plain sight', 'Still Life Collage'];
 artwork.sort((first, second) => archiveOrder.indexOf(first.title) - archiveOrder.indexOf(second.title));
 
 const mechanisms = [
@@ -40,6 +44,11 @@ const mechanisms = [
 const gallery = document.querySelector('#gallery');
 const count = document.querySelector('.work-count');
 const buttons = document.querySelectorAll('.filter-button');
+const artworkDialog = document.querySelector('#artwork-dialog');
+const artworkDialogImage = artworkDialog.querySelector('img');
+const artworkDialogTitle = artworkDialog.querySelector('#artwork-dialog-title');
+const artworkDialogMeta = artworkDialog.querySelector('.artwork-dialog-meta');
+const artworkDialogDescription = artworkDialog.querySelector('.artwork-dialog-description');
 const mechanismGrid = document.querySelector('#mechanism-grid');
 const templateButton = document.querySelector('#template-button');
 const modelViewer = document.querySelector('model-viewer');
@@ -66,21 +75,42 @@ templateButton.addEventListener('click', async () => {
 
 function renderGallery(filter = 'All') {
   const visibleArtwork = filter === 'All' ? artwork : artwork.filter((piece) => piece.filter === filter);
-  gallery.innerHTML = visibleArtwork.map((piece, index) => `
+  gallery.innerHTML = visibleArtwork.map((piece, index) => {
+    const artworkIndex = artwork.indexOf(piece);
+    return `
     <figure class="art-card card-${(index % 5) + 1}${piece.size ? ` art-card--${piece.size}` : ''}${piece.arrangement ? ` art-card--${piece.arrangement}` : ''}">
       <div class="art-image-wrap">
         <img src="${piece.image}" alt="${piece.alt}" loading="lazy">
         <span class="art-status">${piece.status}</span>
-        <span class="art-number">${String(artwork.indexOf(piece) + 1).padStart(2, '0')}</span>
+        <span class="art-number">${String(artworkIndex + 1).padStart(2, '0')}</span>
       </div>
+      <button class="art-card-open" type="button" data-artwork-index="${artworkIndex}" aria-haspopup="dialog" aria-controls="artwork-dialog" aria-labelledby="art-title-${artworkIndex}"></button>
       <figcaption class="art-caption">
-        <span><strong class="art-title">${piece.title}</strong><small>${piece.medium}</small></span>
+        <span><strong class="art-title" id="art-title-${artworkIndex}">${piece.title}</strong><small>${piece.medium}</small></span>
         <span class="art-meta">${piece.detail}</span>
       </figcaption>
     </figure>
-  `).join('');
+    `;
+  }).join('');
   count.textContent = `${visibleArtwork.length.toString().padStart(2, '0')} works`;
 }
+
+gallery.addEventListener('click', (event) => {
+  const trigger = event.target.closest('.art-card-open');
+  if (!trigger) return;
+
+  const piece = artwork[trigger.dataset.artworkIndex];
+  const description = piece.description?.trim();
+  artworkDialogImage.src = piece.image;
+  artworkDialogImage.alt = piece.alt;
+  artworkDialogTitle.textContent = piece.title;
+  artworkDialogMeta.textContent = piece.detail === piece.medium || piece.detail.startsWith(`${piece.medium},`)
+    ? piece.detail
+    : [piece.medium, piece.detail].filter(Boolean).join(' · ');
+  artworkDialogDescription.textContent = description ?? '';
+  artworkDialogDescription.hidden = !description;
+  artworkDialog.showModal();
+});
 
 buttons.forEach((button) => {
   button.addEventListener('click', () => {

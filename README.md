@@ -20,12 +20,15 @@ This project uses plain HTML, CSS, and JavaScript. You do not need a database or
 	filter: 'Sculpture',
 	status: 'Finished',
 	detail: 'Plaster, 2025',
+	description: 'My notes on the idea and how I made the piece.',
 	image: 'images/sculpture-01.jpg',
 	alt: 'Short description of the artwork'
 }
 ```
 
 Use these existing filter values: `Sculpture`, `Drawing`, `Color`, `Game`, and `Textile`. The `status` value appears as the small label over the image, so it can be `Finished`, `Progress`, or `Game world`.
+
+To add your own writing to an existing piece, find it by title in `script.js` and add or fill in its `description` field. Visitors see that text when they select the piece in the archive. Leave the field empty to show just the image and its existing details.
 
 ### Add a new filter
 
