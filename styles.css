@@ -407,7 +407,27 @@ body { background: var(--paper); }
 .gallery { column-count: 3; column-gap: 28px; display: block; }
 .art-card, .art-card.card-1, .art-card.card-2, .art-card.card-3, .art-card.card-4, .art-card.card-5, .art-card.art-card--compact-tall { break-inside: avoid; display: inline-block; grid-column: auto; margin: 0 0 60px; max-width: none; transform: none; width: 100%; }
 
+.art-card-open { appearance: none; background: none; border: 0; cursor: pointer; inset: 0; padding: 0; position: absolute; width: 100%; z-index: 3; }
+.art-card-open:focus-visible, .artwork-dialog-actions button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+.art-card:has(.art-card-open:hover) .art-title, .art-card:focus-within .art-title { text-decoration: underline; text-underline-offset: .18em; }
+.artwork-dialog { background: var(--paper); border: 1px solid var(--line); box-shadow: 0 22px 70px #181b2b55; color: var(--ink); height: fit-content; inset: 0; margin: auto; max-block-size: calc(100dvh - 2rem); max-inline-size: min(56rem, calc(100% - 2rem)); padding: 0; position: fixed; width: 100%; }
+.artwork-dialog::backdrop { background: #181b2bd9; }
+html:has(.artwork-dialog[open]) { overflow: hidden; }
+.artwork-dialog-actions { background: var(--paper); border-bottom: 1px solid var(--line); display: flex; justify-content: flex-end; padding: .5rem 1rem; position: sticky; top: 0; z-index: 1; }
+.artwork-dialog-actions button { background: none; border: 0; color: inherit; cursor: pointer; font: inherit; min-height: 44px; padding: 0 .5rem; }
+.artwork-dialog-actions span { font-size: 1.35em; margin-left: .3em; }
+.artwork-dialog-content { align-items: start; display: grid; gap: clamp(1rem, 4vw, 3rem); grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); padding: clamp(1rem, 4vw, 2.5rem); }
+.artwork-dialog-image { justify-self: center; max-height: 68dvh; object-fit: contain; }
+.artwork-dialog-copy h3 { font: 400 clamp(2.5rem, 6vw, 4.5rem)/.95 var(--serif); margin: .6rem 0 1rem; }
+.artwork-dialog-meta { font-size: .875rem; margin: 0; }
+.artwork-dialog-description { border-top: 1px solid var(--line); margin: 1.25rem 0 0; overflow-wrap: anywhere; padding-top: 1.25rem; white-space: pre-wrap; }
+
 @media (max-width: 700px) {
   .gallery { column-count: 2; }
   .art-card, .art-card.card-1, .art-card.card-2, .art-card.card-3, .art-card.card-4, .art-card.card-5, .art-card.art-card--compact-tall { margin-bottom: 42px; }
+}
+
+@media (max-width: 560px) {
+  .artwork-dialog-content { grid-template-columns: minmax(0, 1fr); }
+  .artwork-dialog-image { max-height: 42dvh; }
 }

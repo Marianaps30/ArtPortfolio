@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.0.0/model-viewer.min.js"></script>
-  <link rel="stylesheet" href="styles.css?v=35">
-  <script defer src="script.js?v=ea8ef28"></script>
+  <link rel="stylesheet" href="styles.css?v=36">
+  <script defer src="script.js?v=artwork-details"></script>
 </head>
 <body>
   <header class="site-header">
@@ -99,7 +99,7 @@
           <span class="flourish" aria-hidden="true">❧ · ❧</span>
           <h2 id="work-title">Made in<br><em>many forms.</em></h2>
         </div>
-        <p class="section-note">Twenty works across studies, objects, images, and early pieces from a growing visual language.</p>
+        <p class="section-note">Twenty-four works across studies, objects, images, and early pieces from a growing visual language. Select a work to see its details.</p>
       </div>
       <div class="filter-bar" aria-label="Filter work by medium">
         <span class="filter-label">Filter</span>
@@ -114,6 +114,20 @@
         <span class="work-count" aria-live="polite"></span>
       </div>
       <div class="gallery" id="gallery" aria-live="polite"></div>
+      <dialog class="artwork-dialog" id="artwork-dialog" aria-labelledby="artwork-dialog-title">
+        <form class="artwork-dialog-actions" method="dialog">
+          <button type="submit" autofocus>Close <span aria-hidden="true">×</span></button>
+        </form>
+        <div class="artwork-dialog-content">
+          <img class="artwork-dialog-image" alt="">
+          <div class="artwork-dialog-copy">
+            <p class="eyebrow">From the archive</p>
+            <h3 id="artwork-dialog-title"></h3>
+            <p class="artwork-dialog-meta"></p>
+            <p class="artwork-dialog-description" hidden></p>
+          </div>
+        </div>
+      </dialog>
     </section>
 
     <section class="world-section section-rule" id="world" aria-labelledby="world-title">
